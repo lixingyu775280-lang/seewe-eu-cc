@@ -1,13 +1,190 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>seewe.eu.cc</title>
-<style>body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#111;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;text-align:center;padding:24px}h1{font-size:clamp(2rem,8vw,4rem);margin:0 0 12px;word-break:break-all}p{font-size:clamp(1rem,4vw,1.5rem);margin:0;opacity:.8}</style>
-</head>
-<body>
-<h1>seewe.eu.cc</h1>
-<p>Coming soon</p>
-</body>
-</html>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="data:,"><meta name="theme-color" content="#142c2b"><title>两江漫游 4 · 重庆理工大学两江校区</title><style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#152d2b;font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+#game,.veil,#load,#hud,#overlay,#flash{position:fixed;inset:0;width:100%;height:100%}
+#game{display:block;cursor:grab;outline:0}#game:active{cursor:grabbing}
+#load{z-index:10;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at 46% 120%,#3e6555,#142d30);transition:opacity .6s}
+#load h1{letter-spacing:.26em;font-weight:500;font-size:38px;margin:18px auto 10px;text-indent:.26em;font-family:STSong,SimSun,serif}
+#load small{font-size:12px;letter-spacing:4px;opacity:.75}#load>div{width:190px;height:2px;margin:34px 0;background:#ffffff21}#bar{display:block;background:#e8d5a9;height:100%;width:1%;transition:width .35s}#problem{color:white;max-width:80vw}
+.ready #load{opacity:0;pointer-events:none}#hud{pointer-events:none;transition:opacity .22s}
+.veil{background:linear-gradient(180deg,#0a181d45,transparent 17%,transparent 79%,#1220262b);pointer-events:none}
+button{cursor:pointer;border:0;display:flex;align-items:center;justify-content:center;color:inherit;font:inherit;padding:0;background:transparent;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid #ffdf9e;outline-offset:4px}
+button svg{width:21px;height:21px;flex:none}
+#hud button,#pad{pointer-events:auto}
+#brand{position:absolute;left:30px;top:27px;display:flex;align-items:center;gap:13px;filter:drop-shadow(0 2px 5px #0d1c225c)}
+#brand>svg{width:42px;height:42px}
+#brand b{font-size:22px;font-weight:600;display:block;letter-spacing:3px}
+#where{display:flex;font-size:12px;margin-top:4px;align-items:center;gap:4px;letter-spacing:1.6px;color:#fff}
+#where svg{width:13px;height:13px}
+#north{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:264px;height:51px;filter:drop-shadow(0 1px 3px #0007)}
+#tools,#actions{position:absolute;display:flex;align-items:center;gap:10px;right:28px}#tools{top:26px}#actions{bottom:32px;gap:17px}
+.glass,.capsule,.hint,#race,#tip{background:#112126a6;border:1px solid #fff4;box-shadow:0 3px 16px #15242a18}
+.glass{width:42px;height:42px;border-radius:50%;transition:.18s}.glass:hover,.capsule:hover{background:#162d2eeb;border-color:#fff9}.glass.on{color:#ffe6ac}
+.capsule{height:42px;border-radius:30px;gap:10px;padding:0 16px;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+#count{font-family:Consolas,monospace;font-size:15px;letter-spacing:1px}
+#shutter{width:64px;height:64px;background:#f6f4eeed;color:#183633;outline:1.5px solid #fffe;outline-offset:4px;margin:0 5px 5px 0}
+#shutter:hover{background:white;transform:scale(1.04)}#shutter svg{width:28px;height:28px}#actions button{position:relative}
+kbd{font:600 12px/1.3 Segoe UI,Arial,sans-serif;letter-spacing:.4px;border:1px solid #ffffff7d;border-radius:5px;padding:2px 6px;background:#ffffff1a;color:white;white-space:nowrap}
+#actions kbd,#mapSmall kbd{position:absolute;bottom:-7px;right:-5px;background:#243638e8;color:white;min-width:21px}
+#mapSmall{position:absolute;left:31px;bottom:33px;border-radius:50%;height:133px;width:133px;border:2px solid #ffffffe0;background:#c8d6c7;box-shadow:0 3px 19px #10212755}
+#mapSmall canvas{border-radius:50%;height:100%;width:100%}#mapSmall kbd{right:3px;bottom:3px}
+#intro,#tip,#race{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;border-radius:25px;white-space:nowrap}
+#intro{bottom:36px;gap:9px;font-size:13px;padding:10px 19px;transition:opacity .6s}
+#intro span+ kbd{margin-left:9px}#tip{top:17%;font-size:14px;letter-spacing:1px;padding:11px 22px;opacity:0;transition:opacity .23s}#tip.visible{opacity:1}
+#race{pointer-events:auto;cursor:pointer;bottom:96px;font-size:15px;padding:11px 21px;gap:12px;font-variant-numeric:tabular-nums}
+#race:empty{display:none}#flash{background:white;opacity:0;pointer-events:none}
+#overlay{z-index:5;background:#0c201f93;backdrop-filter:blur(8px);display:flex;justify-content:center;align-items:center}
+#overlay[hidden],#panel[hidden],.gone{display:none!important}
+#panel{position:relative;border-radius:22px;overflow:hidden;background:#f5f4ec;color:#203934;box-shadow:0 18px 70px #0e211e59;max-width:95vw;max-height:93vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:19px 24px;border-bottom:1px solid #1c3b341c;gap:60px}
+header h2{font-size:20px;margin:0;letter-spacing:1.5px;font-weight:600}header button{width:32px;height:32px;border-radius:50%;background:#243d3510}
+header:has(.mapTabs){gap:12px;padding-block:14px}
+.mapTabs{display:inline-flex;gap:2px;border-radius:15px;padding:3px;background:#223e3110;vertical-align:middle}
+.mapTabs button{width:auto;height:34px;padding:0 15px;font-size:14px;border-radius:12px;background:transparent;font-weight:600;letter-spacing:.02em}
+.mapTabs button[aria-pressed=true]{color:white;background:#264d40}
+@media(max-width:440px){.mapTabs button{height:30px;padding:0 11px;font-size:13px}header:has(.mapTabs){padding-block:10px}}
+header button:hover,.list button:hover,.setting:hover{background:#243d3526}
+#content{overflow:auto;overscroll-behavior:contain;touch-action:pan-y}#content *{touch-action:pan-y}
+.atlas{display:flex;width:min(870px,94vw);height:min(700px,79vh);min-height:410px}
+#large{width:calc(100% - 221px);height:100%;cursor:pointer;display:block;background:#d0dfcb}
+.list{padding:8px 11px 17px;width:221px;overflow:auto}
+.list button{justify-content:flex-start;gap:12px;width:100%;border-radius:10px;padding:0 13px;height:8.33%;min-height:37px;font-size:14px}
+.list small{font:14px Consolas;color:#62766f}.list button b{color:#24825f;margin-left:auto}
+.list button.chosen{background:#274940;color:#fff}.list button.chosen small{color:#e3daba}
+.album{width:min(870px,91vw);display:grid;grid-template-columns:repeat(3,1fr);gap:17px;padding:23px}
+.album button{background:#e3e7db;display:block;border-radius:12px;overflow:hidden;text-align:left}
+.album button:hover{background:#c7d8ca}
+.album b{display:block;font-size:14px;font-weight:500;padding:9px 13px}
+.thumb{aspect-ratio:1.82;width:100%;display:flex;justify-content:center;align-items:center;background:#d0dacd;color:#79958a}
+.thumb svg{width:32px;height:32px}.thumb img{object-fit:cover;width:100%;height:100%}
+.photo{display:block;max-width:89vw;max-height:68vh;margin:auto}.row{display:flex;gap:14px;justify-content:center;padding:18px}
+.row button,.row a{background:#254d42;color:white;padding:10px 20px;border-radius:30px;text-decoration:none;font-size:14px}
+.settings{padding:14px 25px 25px;width:min(426px,90vw)}
+.setting,.keys{font-size:14px;display:flex;align-items:center;width:100%;justify-content:space-between;padding:11px 8px;border-radius:7px}
+.setting b{font-weight:500;color:#267054}.keys kbd{color:#32554a;background:#e8ebdf;border-color:#9eafa9}
+.settings hr{height:1px;border:none;background:#24493824}.settings small{display:block;font-size:11px;color:#6c7e77;text-align:center;margin-top:12px}
+#vertical{display:none;position:absolute;right:25px;bottom:96px;align-items:center;gap:11px}#vertical button{width:43px;height:43px}#fall{display:none}.air #fall{display:flex}#vertical button:active{background:#1b544ee3}
+#pad{display:none;position:absolute;left:34px;bottom:31px;width:116px;height:116px;border:1px solid #fff7;background:#172d3144;border-radius:100%}
+#stick{display:block;position:absolute;left:calc(50% - 24px);top:calc(50% - 24px);width:48px;height:48px;background:#fffb;border-radius:50%}
+.hide #hud,.hide #hud button,.hide #pad,.hide #race{opacity:0;pointer-events:none}
+@media(pointer:coarse),(max-width:760px){
+#vertical{display:flex}#intro,#north,#hud kbd{display:none}#brand{left:15px;top:16px;gap:7px}#brand>svg{width:34px;height:34px}#brand b{font-size:17px}#where{font-size:10px}
+#tools{right:15px;top:16px;gap:5px}#tools button{height:35px}.glass{width:35px;height:35px}.capsule{padding:0 10px;gap:6px}#count{font-size:12px}
+#mapSmall{top:80px;left:17px;width:85px;height:85px}#actions{right:19px;bottom:26px}#shutter{width:54px;height:54px}#pad{display:block}#race{bottom:max(24%,86px);font-size:12px}#tip{max-width:78vw;white-space:normal;text-align:center;pointer-events:none}
+.album{grid-template-columns:repeat(2,1fr);padding:12px;gap:8px}.list{width:145px;padding:6px}#large{width:calc(100% - 145px)}.list button{font-size:12px;padding:0 5px;gap:6px}.list small{font-size:11px}
+header{padding:12px 18px}header h2{font-size:17px}.atlas{min-height:244px}.album b{font-size:12px}.row button,.row a{padding:8px 12px}
+}
+@media(max-width:460px){#audio,#clock{display:none}.atlas{display:block;height:auto}#large{width:100%;height:52vh}.list{display:grid;grid-template-columns:1fr 1fr;width:100%}#tools{gap:8px}}
+#compare{position:absolute;display:none;left:50%;transform:translateX(-50%);align-items:center;gap:4px;bottom:32px;padding:4px 6px;border-radius:30px;color:#fff;background:#102826dc;box-shadow:0 2px 17px #10262233;border:1px solid #ffffff40}
+ .compare #compare{display:flex}.compare #race,.real #actions,.real #clock,.real #vertical,.real #album,.real #stats,.compare #intro{display:none!important}
+ #compare button{height:36px;min-width:36px;border-radius:24px;font-size:14px;letter-spacing:.5px;gap:10px;white-space:nowrap}
+ #compare button:hover{background:#ffffff30}
+ #compare .pair{background:#f6f4ec;color:#213e37;padding:0 18px;min-width:136px;font-weight:600}
+ #compare .pair:hover{background:#fff}#compare kbd{border-color:#829b8e88;color:#2a4c43}
+ #compare svg{height:18px;width:18px}
+ #stats{position:absolute;top:87px;left:32px;font:600 13px/1.45 Consolas,monospace;letter-spacing:.3px;background:#132428bc;color:#fff;border-radius:8px;padding:5px 9px;white-space:nowrap}
+ #stats:empty{display:none}
+ .real #where{color:#fff1bc}
+ @media(max-width:760px),(pointer:coarse){#stats{left:auto;right:17px;top:61px}#compare{bottom:22px;gap:0}#compare .pair{min-width:91px;padding:0 11px}#compare button{height:32px;min-width:30px;font-size:12px}}
+ @media(max-width:560px){#compare{bottom:157px}.mapTabs button{padding-inline:9px}header:has(.mapTabs){gap:5px;padding:9px 11px}}
+ @media(max-width:360px){.mapTabs button{padding-inline:6px;font-size:12px}}
+#actions{gap:13px}#actions .divider{width:1px;height:22px;background:#fff6;margin:0 2px}
+#actions .on,#view.on,#action{background:#f7f0d6;color:#1c3538;box-shadow:0 2px 13px #101d2647}
+#motion{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:none;align-items:baseline;gap:7px;min-width:116px;padding:8px 19px;border-radius:80px;background:#142529bd;backdrop-filter:blur(9px);box-shadow:0 1px 10px #0c171a21;font-variant-numeric:tabular-nums}
+#motion b{font-size:22px;line-height:24px;min-width:35px;text-align:right}#motion span{font:600 10px/1 Arial;letter-spacing:.08em;color:#ffffffc2}#motion i{font-style:normal;font-size:12px;padding-left:11px;border-left:1px solid #ffffff4d;margin-left:6px;white-space:nowrap}
+#motion i:empty{display:none}.driving #motion{display:flex}.driving #intro,.driving #race,.driving #view,.compare #motion,.compare #cube,.compare #bike,.compare #pilot,.compare #actions .divider,.compare #view{display:none!important}
+#action,#reticle{display:none}.toy #action{display:flex;position:absolute;right:27px;bottom:110px;width:46px;height:46px}
+.toy #action kbd{position:absolute;right:-4px;bottom:-5px;background:#233e3d;color:white}
+.toy #actions #flight,.toy #view,.toy #mapSmall,.toy #album,.toy #intro,.toy #north,.toy #shutter{display:none!important}
+.toy #reticle{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;border:1.5px solid white;box-shadow:0 0 4px #18333299,inset 0 0 4px #18333288}
+#reticle:before{content:'';position:absolute;width:3px;height:3px;top:50%;left:50%;transform:translate(-50%,-50%);background:white;border-radius:50%}
+@media(min-width:761px) and (max-width:1220px){#intro{bottom:107px}#motion{left:43%}}
+@media(min-width:761px) and (max-width:955px){#motion{bottom:112px;left:51%}#north{display:none}}
+@media(pointer:coarse),(max-width:760px){
+ #actions{gap:9px;max-width:232px;justify-content:flex-end}
+ #actions .divider{display:none}
+ #actions .glass{width:39px;height:39px}#actions #shutter{width:42px;height:42px}
+ #motion{bottom:23px;left:46%;min-width:95px;padding:6px 12px;gap:4px}#motion b{font-size:18px;min-width:26px}#motion i{font-size:11px}
+ .toy #action{bottom:91px;right:139px}#vertical{bottom:86px;right:18px}#pad{left:19px;bottom:22px}
+ .toy #stats{display:none}
+}
+@media(max-width:620px){
+ #actions{bottom:22px;right:16px;max-width:143px;flex-wrap:wrap-reverse}
+ #vertical{bottom:125px;right:16px}.toy #action{right:26px;bottom:185px}
+ .toy #vertical{bottom:76px}.toy #action{bottom:138px}
+ #motion{bottom:auto;top:75px;left:auto;right:14px;transform:none}
+ #hud.driving #stats{top:119px}
+ #tools{gap:7px}#hud #race{bottom:173px}
+}
+@media(max-width:370px){#brand b{font-size:15px}#brand{left:10px}#pad{left:10px;bottom:17px}#actions{right:10px}#tools{right:10px}#album{padding:0 7px}#motion i{font-size:10px}}
+#maquette{display:none;padding:6px 8px 6px 16px;background:#132d32ca;border:1px solid #ffffff29;backdrop-filter:blur(9px);border-radius:32px;position:absolute;left:50%;transform:translateX(-50%);top:23px;gap:13px;font-size:13px;align-items:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.toy #maquette{display:flex}#maquette button{gap:6px;padding:6px 10px;background:#ffffff24;border-radius:20px}#maquette button:hover{background:#ffffff43}
+#parts{color:#ffe2a9}
+.toy #brand,.toy #view,.toy #race{display:none!important}
+.toy.driving #reticle{display:none}
+.toy #action{background:#ffd685}
+.toy.riding #action{display:none}
+@media(max-width:960px){#maquette{left:14px;transform:none}}
+@media(max-width:640px){#maquette{top:14px;padding:4px 5px 4px 10px;gap:6px;font-size:12px}#maquette button{padding:6px}#maquette strong{display:none}.toy #audio,.toy #clock{display:none}.toy #tip{top:23%}}
+@media(max-width:370px){#hud #count{display:none}#album{width:35px;height:35px}#brand .crest,#brand>svg{width:27px}#tools{gap:6px}}
+#brand .crest{display:flex;align-items:center}#brand .crest svg{display:block;width:42px;height:42px}
+.homeLink{color:inherit;text-decoration:none}.homeLink:after{content:"↗"}.homeLink:hover{background:#213e370f}
+@media(pointer:coarse),(max-width:760px){
+ #brand .crest svg{width:34px;height:34px}
+ #brand{left:max(15px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top))}
+ #tools{right:max(15px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top))}
+ #mapSmall{left:max(17px,env(safe-area-inset-left));top:calc(max(16px,env(safe-area-inset-top)) + 55px)}
+ #pad{bottom:max(22px,env(safe-area-inset-bottom));left:max(18px,env(safe-area-inset-left))}
+ #actions{bottom:max(22px,env(safe-area-inset-bottom));right:max(16px,env(safe-area-inset-right))}
+ #vertical{right:max(19px,env(safe-area-inset-right))}
+ #tip{font-size:12px;line-height:1.45;top:max(18%,70px);padding:7px 15px;max-width:65vw}
+ #hud.air #vertical{gap:13px}
+}
+@media(max-width:370px){
+ #brand .crest svg{width:27px;height:27px}#brand{left:10px}#brand b{letter-spacing:1.5px}
+ #mapSmall{width:74px;height:74px;left:12px}
+ #pad{width:104px;height:104px;left:11px}#actions{right:12px}
+ #stats{font-size:11px}
+}
+@media(max-height:440px) and (pointer:coarse){
+ #mapSmall{width:68px;height:68px}
+ #pad{width:104px;height:104px;bottom:max(12px,env(safe-area-inset-bottom))}
+ #hud #race{bottom:74px}
+ #tip{top:13%;max-width:47vw}
+ .toy #maquette{top:14px;left:max(16px,env(safe-area-inset-left));transform:none}
+ #hud.driving #motion{left:46%;bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){#hud,#load,#tip,#intro,.glass,#bar{transition:none!important}}
+#load{background:linear-gradient(180deg,#0b212b73,#0e242aba 53%,#101f24da),url("./assets/poster-b10ff4c7f7b3.webp") center/cover}#load h1,#load small{text-shadow:0 1px 18px #112628}body.ready #load{visibility:hidden;transition:opacity .5s,visibility .5s}</style></head><body>
+<canvas id="game" tabindex="0" aria-label="重庆理工大学两江校区"></canvas>
+<div id="load"><span class="crest"></span><h1>两江漫游</h1><small>重庆理工大学 · 两江校区</small><div><i id="bar"></i></div><small id="problem" role="status"></small></div>
+<div id="hud"><div class="veil"></div>
+<div id="brand"><span class="crest"></span><div><b>两江漫游</b><div id="where"></div></div></div>
+<canvas id="north" width="528" height="102"></canvas>
+<div id="tools">
+<button id="album" class="capsule" title="取景册 · P"><span id="count"></span></button>
+<button class="glass" id="view" title="切换人称 · X" aria-label="切换人称"></button>
+<button class="glass" id="clock" title="晴昼 · 切换光照 T"></button>
+<button class="glass" id="audio" title="环境音 · V"></button>
+<button class="glass" id="help" title="操作与设置 · Esc"></button>
+</div>
+<button id="mapSmall" title="校园地图 · M"><canvas width="320" height="320" id="mini"></canvas><kbd>M</kbd></button>
+<div id="pad"><i id="stick"></i></div>
+<div id="intro" class="hint"><kbd>WASD</kbd><span>移动</span><kbd>Shift</kbd><span>加速</span><kbd>X</kbd><span>视角</span><kbd>M</kbd><span>地图</span></div>
+<div id="vertical"><button id="fall" class="glass" aria-label="下降"></button><button id="jump" class="glass" aria-label="跳跃或上升"></button></div>
+<div id="actions"><button id="cube" class="glass" title="模型沙盒 · Z" aria-label="模型沙盒"></button><span class="divider"></span><button id="bike" class="glass" title="摩托 · B" aria-label="摩托"></button><button id="pilot" class="glass" title="飞机 · J" aria-label="飞机"></button><button id="flight" class="glass" title="飞行 / 步行 · F"></button><button id="shutter" class="glass" title="拍照 · E"></button></div>
+<div id="compare">
+ <button id="prevSite" title="上一处" aria-label="上一处"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></button>
+ <button id="swap" class="pair" title="实景与三维切换 · C"></button>
+ <button id="nextSite" title="下一处" aria-label="下一处"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></button>
+ <button id="quitSite" title="结束对照 · Esc" aria-label="结束对照"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+</div>
+<div id="motion"><b></b><span></span><i></i></div>
+<div id="maquette"><strong>模型沙盒</strong><span id="parts"></span><button id="restoreBox">复原<kbd>L</kbd></button><button id="leaveBox">返回<kbd>Z</kbd></button></div>
+<div id="reticle"></div><button id="action" class="glass" title="发射 / 投放 · K" aria-label="发射或投放"></button>
+<div id="stats"></div><div id="tip" role="status"></div><div id="race"></div></div>
+<div id="overlay" hidden><section id="panel"><header><h2></h2><button id="close" title="关闭"></button></header><div id="content"></div></section></div>
+<div id="flash"></div>
+<script src="./assets/start-8f40e181c845.js"></script></body></html>
