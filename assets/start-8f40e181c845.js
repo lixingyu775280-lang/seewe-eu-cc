@@ -26,7 +26,7 @@
  window.preloadImages={}
  for(const [key,url] of Object.entries(art)){
   const im=new Image()
-  im.decoding='async';im.src=url
+  im.decoding='async';setTimeout(()=>im.src=url,50)
   window.preloadImages[key]=im
  }
 })()
