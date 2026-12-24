@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102928">
+<link rel="icon" href="data:,">
+<title>校园图集 · 两江漫游</title>
+<style>
+*{box-sizing:border-box}
+html{background:#102928;color:#f6f1e6;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;padding:0 18px;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));background:linear-gradient(#173733,#102928 760px);-webkit-text-size-adjust:100%;font-size:15px}
+main{max-width:1080px;margin:0 auto;padding-top:env(safe-area-inset-top);padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none;touch-action:manipulation}a:focus-visible{outline:3px solid #eacf8d;outline-offset:4px}
+header,nav,.brand,.line,.tools,.byline,footer{display:flex;align-items:center}
+header,.line,.byline,footer{justify-content:space-between}
+header{min-height:82px;padding:12px 0}nav{flex-wrap:wrap;justify-content:flex-end}
+.brand{font-family:"Songti SC","STSong","SimSun",serif;letter-spacing:.12em;font-size:23px;white-space:nowrap}
+.brand svg{width:35px;height:35px;margin-right:13px;color:#efd79f}
+nav a{font-size:14px;line-height:40px;margin-left:22px;white-space:nowrap}
+nav .play{padding:0 20px;background:#f5e6c1;color:#11332b;font-weight:600;border-radius:26px}
+nav a:hover,footer a:hover{color:#ffe2a6}nav a.play:hover{background:#ffefce;color:#102928}
+h1,h2,p,figure{margin:0}h1{font-size:13px;font-weight:500;letter-spacing:.15em}
+.byline{padding:8px 0 15px;line-height:1.6;font-size:12px;letter-spacing:.11em;color:#c9d4c8}
+#counter{font:500 14px/1.5 ui-monospace,monospace;letter-spacing:.1em;color:#f4d696}
+#frame{display:block;position:relative;overflow:hidden;border-radius:12px;background:#0c211f;touch-action:pan-y pinch-zoom}
+#frame:before{display:block;content:"";padding-bottom:56.25%}
+#hero{position:absolute;width:100%;height:100%;top:0;left:0;object-fit:contain;user-select:none;-webkit-user-select:none}
+#expand{position:absolute;right:14px;bottom:14px;padding:9px;color:white;line-height:0;border-radius:50%;background:#0921239c}
+svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+#alert{display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:#0d2524;text-align:center;font-size:15px;padding:10px}
+#frame.error #alert{display:flex}
+figcaption{margin:19px 0 25px}h2{font:500 29px/1.35 "Songti SC",STSong,SimSun,serif;letter-spacing:.1em}
+#caption{color:#c9d8d3;line-height:1.8;font-size:15px;letter-spacing:.045em;margin:4px 0 0}
+.tools a{width:46px;height:46px;border:1px solid #f7f4e76b;display:flex;justify-content:center;align-items:center;border-radius:50%;margin-left:12px}
+.tools a:hover{color:#ffe2a6;background:#214440;border-color:#ffe2a6}
+#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:21px 16px;border-top:1px solid #f6ecca35;padding:24px 0 12px}
+.card{display:block;position:relative;color:#ceddd7;text-align:left;font-size:14px}
+.card img{display:block;width:100%;height:auto;border-radius:7px;border:2px solid transparent;padding:2px}
+.card span{display:block;margin:6px 4px 0;line-height:1.5}
+.card:hover,.card[aria-current]{color:#f4d69b}
+.card[aria-current] img{border-color:#efcf8d}
+footer{border-top:1px solid #f6ecca35;margin:20px 0 0;padding:20px 0 0;color:#adbdba;font-size:12px;line-height:1.8}
+footer a{text-decoration:underline;margin-left:10px;white-space:nowrap}
+[hidden]{display:none!important}
+@media(min-width:850px) and (max-height:860px){main{max-width:min(1030px,calc((100vh - 208px)*1.7778));min-width:710px}header{min-height:68px}figcaption{margin:14px 0 20px}}
+@media(max-width:849px){#grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:17px 10px}}
+@media(max-width:640px){
+ body{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+ header{min-height:66px}nav a{font-size:13px;line-height:36px;margin-left:13px}nav .play{padding:0 14px}
+ .brand{font-size:19px;letter-spacing:.08em}.brand svg{width:26px;height:26px;margin-right:7px}
+ .byline{padding:8px 0 12px;letter-spacing:.02em}h1{font-size:12px;letter-spacing:.05em}#counter{font-size:13px}
+ #frame{border-radius:8px}#expand{right:9px;bottom:9px;padding:7px}#expand svg{width:17px;height:17px}
+ #grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 7px;padding-top:18px}
+ .card{font-size:13px}.card span{margin-top:3px}
+ figcaption{margin:14px 2px 17px}h2{font-size:24px}#caption{font-size:14px;margin:6px 0 0;min-height:3.6em}
+ .tools a{width:42px;height:42px;margin-left:10px}
+}
+@media(max-width:380px){.brand svg{display:none}nav a{margin-left:9px}nav .play{padding:0 10px}#grid{grid-template-columns:repeat(2,minmax(0,1fr))}h2{font-size:21px}}
+@media(max-width:333px){.brand{font-size:17px}nav a{font-size:12px}nav .play{padding:0 8px}.tools a{width:38px;height:38px;margin-left:7px}}
+@media(orientation:landscape) and (max-height:520px){header{min-height:52px;padding:6px 0}.byline{padding:3px 0 10px}figure{max-width:calc(148vh - 160px);min-width:340px;margin:auto}figcaption{margin:7px 0 9px}.tools a{width:38px;height:38px}h2{font-size:21px}#caption{font-size:13px;min-height:0}}
+nav a{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+@media(max-width:640px){
+ nav a{margin-left:6px}
+ .tools a{width:44px;height:44px;margin-left:7px}
+ #compat{min-width:50px}
+}
+@media(max-width:380px){nav a{margin-left:3px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 23h26M5 20V9l11-5 11 5v11M10 20v-8l6-3 6 3v8M14 20v-6h4v6M4 27q4-2 8 0t8 0 8 0"/></svg>两江漫游</div>
+<nav aria-label="返回漫游"><a id="home" href="../" hidden>首页</a><a id="compat" href="./?compat=1">兼容版</a><a class="play" id="fine" href="./?compat=0">进入 3D</a></nav>
+</header>
+<div class="byline"><h1>校园图集　·　重庆理工大学两江校区</h1><span id="counter">01 / 20</span></div>
+<figure>
+<a id="frame" href="./assets/view-gate-72670d6bcbc0.jpg" aria-label="查看大图">
+ <img id="hero" src="./assets/view-gate-72670d6bcbc0.jpg" width="1920" height="1080" alt="校区大门" draggable="false">
+ <span id="expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span>
+ <span id="alert" role="alert">图片加载失败，点此重试或选择其他地点</span>
+</a>
+<figcaption>
+ <div class="line">
+  <h2 id="title" aria-live="polite">校区大门</h2>
+  <div class="tools">
+   <a id="prev" href="./assets/view-night-ebcf1259694e.jpg" aria-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg></a>
+   <a id="next" href="./assets/view-globe-af7d878cec31.jpg" aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l7 7-7 7"/></svg></a>
+  </div>
+ </div>
+ <p id="caption">从校名石望向中轴线，两排树把视线引向广场。</p>
+</figcaption>
+</figure>
+<div id="grid" aria-label="选择校园地点">
+<a class="card" data-scene="gate" data-caption="从校名石望向中轴线，两排树把视线引向广场。" href="./assets/view-gate-72670d6bcbc0.jpg" aria-current="true"><img width="368" height="207" loading="lazy" src="./assets/preview-gate-215d87c7e4bd.jpg" alt=""><span>校区大门</span></a>
+<a class="card" data-scene="globe" data-caption="沿着花坛绕一圈，可以看到地球仪上方展开的银色弧线。" href="./assets/view-globe-af7d878cec31.jpg"><img width="368" height="207" loading="lazy" src="./assets/preview-globe-c91cb22d4a26.jpg" alt=""><span>中心雕塑</span></a>
+<a class="card" data-scene="hong" data-caption="从树梢上方望去，蓝色玻璃幕墙正对校园中轴。" href="./assets/view-hong-0ee1cc25b208.jpg"><img width="368" height="207" loading="lazy" src="./assets/preview-hong-b748392c3b5b.jpg" alt=""><span>弘远楼</span></a>
+<a class="card" data-scene="hall" data-caption="走过校训石阶，广场的钟墙就在旗杆后方。" href="./assets/view-hall-659581f078c7.jpg"><img width="368" height="207" loading="lazy" src="./assets/preview-hall-95ce16804153.jpg" alt=""><span>士继广场</span></a>
+<a class="card" data-scene="chong" data-caption="从广场向西看，深色竖窗贯穿了整面楼墙。" href="./assets/view-chong-79b4e29210e0.jpg"><img width="368" height="207" loading="lazy" src="./assets/preview-chong-081528948f60.jpg" alt=""><span>崇文楼</span></a>
+<a class="card" data-scene="hui" data-caption="教学楼前的粉色花树沿着路边排开。" href="./assets/view-hui-83851f6c5e2a.jpg"><img width="368" height="207" loading="lazy" src="./assets/preview-hui-9037f6faeec1.jpg" alt=""><span>汇文楼</span></a>
+<a class="card" data-scene="garden" data-caption="两座教学楼之间，石阶与树荫连成一条小路。" href="./assets/view-garden-a3d3c36593af.jpg"><img width="368" height="207" loading="lazy" src="./assets/preview-garden-f8d0540527e8.jpg" alt=""><span>楼间花园</span></a>
+<a class="card" data-scene="steps" data-caption="顺着树荫下的路牌，在图书馆东侧台阶前停一停。" href="./assets/view-steps-1b6ddba80d8b.jpg"><img width="368" height="207" loading="lazy" src="./assets/preview-steps-8657a7d181c9.jpg" alt=""><span>两江图书馆</span></a>
+<a class="card" data-scene="forest" data-caption="弯曲的石板路从林间穿过，路边设有长凳。" href="./assets/view-forest-c002988e080f.jpg"><img width="368" height="207" loading="lazy" src="./assets/preview-forest-1b3337b590bd.jpg" alt=""><span>书香林</span></a>
+<a class="card" data-scene="bridge" data-caption="白色石栏沿拱桥起伏，水面倒映着两岸的树。" href="./assets/view-bridge-47e38377459d.jpg"><img width="368" height="207" loading="lazy" src="./assets/preview-bridge-d452387885fc.jpg" alt=""><span>林间石桥</span></a>
+<a class="card" data-scene="west" data-caption="从校门内望向街道，校园巴士正经过路口。" href="./assets/view-west-a86054126d94.jpg"><img width="368" height="207" loading="lazy" src="./assets/preview-west-0bed5f56ff5c.jpg" alt=""><span>西门</span></a>
+<a class="card" data-scene="bridgewest" data-caption="从上方看天桥与两侧的阶梯，远处是学生生活区。" href="./assets/view-bridgewest-d8933385c802.jpg"><img width="368" height="207" loading="lazy" src="./assets/preview-bridgewest-0d91cd1c9e24.jpg" alt=""><span>嘉福路天桥</span></a>
+<a class="card" data-scene="walk" data-caption="沿着临街的台阶向前走，商铺就在树荫后面。" href="./assets/view-walk-c81bada61691.jpg"><img width="368" height="207" loading="lazy" src="./assets/preview-walk-2708cd82aea5.jpg" alt=""><span>生活街</span></a>
+<a class="card" data-scene="baiwei" data-caption="沿宽台阶向上，百味坊的入口就在二层连廊旁。" href="./assets/view-baiwei-50e79ad709c1.jpg"><img width="368" height="207" loading="lazy" src="./assets/preview-baiwei-4782c7c7e5f7.jpg" alt=""><span>百味坊</span></a>
+<a class="card" data-scene="dorm" data-caption="从公寓西门回望，门旁的石墙上刻着两江学生公寓。" href="./assets/view-dorm-36cb307d710d.jpg"><img width="368" height="207" loading="lazy" src="./assets/preview-dorm-40d89f512983.jpg" alt=""><span>学生公寓</span></a>
+<a class="card" data-scene="field" data-caption="沿跑道上空向北看，足球场、看台和远处的校舍尽收眼底。" href="./assets/view-field-6c00221858e7.jpg"><img width="368" height="207" loading="lazy" src="./assets/preview-field-3f4fa1ec91bc.jpg" alt=""><span>体育运动中心</span></a>
+<a class="card" data-scene="basket" data-caption="站在半场线上，看向球架和围网后的一排高树。" href="./assets/view-basket-75e27d86586c.jpg"><img width="368" height="207" loading="lazy" src="./assets/preview-basket-ce44b51057b8.jpg" alt=""><span>篮球场</span></a>
+<a class="card" data-scene="lawn" data-caption="暮色落下，小径把草地分向两侧。" href="./assets/view-lawn-9eb10dd63bec.jpg"><img width="368" height="207" loading="lazy" src="./assets/preview-lawn-6d052d6fd2d7.jpg" alt=""><span>南草坪</span></a>
+<a class="card" data-scene="dusk" data-caption="夕阳照亮了教学楼的红瓦屋顶和远处的高楼。" href="./assets/view-dusk-9aa3830ae315.jpg"><img width="368" height="207" loading="lazy" src="./assets/preview-dusk-83588888ba02.jpg" alt=""><span>教学区暮色</span></a>
+<a class="card" data-scene="night" data-caption="入夜后，广场的灯光勾出了钟墙的轮廓。" href="./assets/view-night-ebcf1259694e.jpg"><img width="368" height="207" loading="lazy" src="./assets/preview-night-9a89814ffafd.jpg" alt=""><span>钟墙夜景</span></a>
+</div>
+<footer><span>两江漫游 4 · 非官方游戏画面</span><a href="./credits.txt">素材与署名</a></footer>
+</main>
+<script src="./assets/tour-d20e2187ec31.js" defer></script>
+</body>
+</html>
