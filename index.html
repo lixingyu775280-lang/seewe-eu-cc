@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<link rel="icon" href="data:,"><meta name="theme-color" content="#142c2b"><meta name="liangjiang-release" content="v5-20261226"><title>两江漫游 5 · 重庆理工大学两江校区</title><style>
+<link rel="icon" href="data:,"><meta name="theme-color" content="#142c2b"><meta name="liangjiang-release" content="v5-pear-20261227"><title>两江漫游 · 公仔摆放试玩</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#152d2b;font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
 #game,.veil,#load,#hud,#overlay,#flash{position:fixed;inset:0;width:100%;height:100%}
 #game{display:block;cursor:grab;outline:0}#game:active{cursor:grabbing}
@@ -320,9 +320,231 @@ body:not(.failure) #choices a{font-size:13px;color:#f8f4e6;background:#0c272873;
 }
 .wideTouch #hud.breaking #strike.seen~#tip.visible{top:max(60px,16%)}
 @media(prefers-reduced-motion:reduce){#strike{transition:none}}
+
+/* The editor is a separate surface so a drag cannot also steer or fire. */
+#pearDesk[hidden],#pearDesk [hidden],.real #pearOpen,body.pearEditing #hud{display:none!important}
+#pearOpen,#pearDesk button,.pearTitle,#pearMsg,.pearBar{box-shadow:0 3px 14px #101d2630}
+#pearOpen{position:absolute;bottom:184px;left:36px;min-height:40px;padding:4px 12px 4px 7px;gap:8px;background:#102825e3;color:#ffefcd;border:1px solid #fbe8b780;border-radius:25px;font-size:14px;font-weight:600;letter-spacing:1px;white-space:nowrap}
+#pearOpen:hover{background:#244440}
+#pearOpen kbd{color:inherit;border-color:#fbdfa578;padding:2px 5px}
+.pearIcon{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;flex-shrink:0;overflow:hidden;border-radius:50%;background:#fff0cd}
+.pearIcon svg{width:100%;height:100%;display:block}
+#pearDesk{position:absolute;inset:0;display:block;z-index:6;pointer-events:none;touch-action:none}
+#pearSurface{position:absolute;inset:0;pointer-events:auto;cursor:crosshair;touch-action:none;outline:none}
+#pearSurface:active{cursor:grabbing}
+#pearDesk button{pointer-events:auto;border-radius:100px;min-height:40px;min-width:40px;gap:6px;font-size:14px;font-weight:600;white-space:nowrap;touch-action:manipulation}
+#pearDesk button svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#pearDesk button:enabled:hover{filter:brightness(1.12)}
+#pearDesk button:disabled{cursor:default;opacity:.5}
+#pearDesk button:enabled:active,#pearOpen:active{transform:scale(.96)}
+#pearDesk button:focus-visible{outline:2px solid white;outline-offset:2px}
+#pearTop{position:absolute;top:max(22px,env(safe-area-inset-top));left:max(24px,var(--edge-l,env(safe-area-inset-left)));right:max(24px,var(--edge-r,env(safe-area-inset-right)));display:flex;align-items:center;justify-content:space-between}
+.pearTitle,.pearHistory,.pearBar,.pearTurns,.pearRatios{display:flex;align-items:center;gap:8px}
+.pearTitle,.pearHistory button,.pearBar,#pearMsg{border:1px solid #ffffff38;background:#102b2af0;border-radius:30px;color:white}
+.pearTitle{padding:7px 17px 7px 8px;line-height:1.25;gap:10px}
+.pearTitle .pearIcon{width:36px;height:36px}
+.pearTitle b{font-size:15px;letter-spacing:1px}
+.pearTitle small{display:block;color:#d2ded5;font-size:11px;margin-top:3px;font-variant-numeric:tabular-nums}
+#pearUndo{padding:0 14px}#pearClose{width:41px}
+#pearBottom{position:absolute;bottom:var(--foot,max(25px,env(safe-area-inset-bottom)));left:0;width:100%;display:flex;flex-direction:column;gap:9px;align-items:center}
+#pearMsg{font-size:13px;line-height:1.45;padding:7px 15px;max-width:95%;text-align:center;text-wrap:balance;background:#142a2bcc}
+#pearDesk[data-fail="1"] #pearMsg{background:#632515ef;color:#ffebce;border-color:#ffcda6aa}
+.pearBar{padding:8px;pointer-events:auto;gap:12px;max-width:calc(100% - 20px)}
+#pearDesk .pearBar button{box-shadow:none}
+.pearRatios{background:#071917a1;border-radius:24px;padding:3px;gap:0}
+#pearDesk .pearRatios button{min-height:36px;min-width:59px;padding:0 8px;color:#c9dbd3}
+#pearDesk .pearRatios button[aria-pressed=true]{background:#f7f3e4;color:#1c3933}
+.pearTurns{gap:3px}
+.pearTurns button{padding:0 8px}
+.pearTurns kbd{font-size:11px;padding:1px 4px;color:#ced8d3;border-color:#ffffff45}
+#pearRemove{padding:0 11px;background:#ffffff13;color:#ffd5c9}
+#pearSave{background:#ffdb7a;color:#29382c;padding:0 17px}
+.pearTurns button:hover{background:#ffffff1c}
+.touchable .pearTurns kbd{display:none}
+@media(max-width:760px),(pointer:coarse){
+ #pearOpen{top:calc(max(16px,env(safe-area-inset-top)) + 151px);bottom:auto;left:max(15px,env(safe-area-inset-left));font-size:12px;gap:5px;padding:4px 10px 4px 5px;min-height:36px}
+ #pearOpen .pearIcon{width:25px;height:25px}
+ .pearTurns kbd{display:none}
+ #pearTop{top:max(13px,env(safe-area-inset-top));left:var(--edge-l,max(12px,env(safe-area-inset-left)));right:var(--edge-r,max(12px,env(safe-area-inset-right)))}
+ #pearBottom{bottom:var(--foot,max(16px,env(safe-area-inset-bottom)))}
+ #pearMsg{font-size:12px}
+ .pearBar{padding:6px;gap:6px}
+ .pearTitle{padding:5px 12px 5px 6px;gap:7px}
+ .pearTitle b{font-size:14px}
+ .pearTitle .pearIcon{width:32px;height:32px}
+}
+@media(max-width:520px) and (orientation:portrait){
+ .pearBar{gap:5px;max-width:calc(100% - 12px);padding:5px}
+ #pearDesk .pearRatios button{min-width:43px;padding:0 4px;font-size:13px}
+ #pearDesk .pearTurns button{padding:0;min-width:37px}
+ #pearDesk .pearTurns{gap:0}
+ #pearDesk #pearRemove{font-size:13px;padding:0 8px}
+ #pearDesk #pearSave{font-size:13px;padding:0 10px;gap:2px}
+ #pearDesk #pearSave svg{width:15px}
+ #pearDesk[data-edit="1"] #pearSave svg{display:none}
+ #pearMsg{max-width:calc(100% - 24px);padding:6px 12px}
+}
+@media(max-width:365px) and (orientation:portrait){
+ #pearDesk #pearSave{padding:0 7px}
+ #pearDesk .pearRatios button{min-width:38px}
+ #pearDesk #pearRemove{padding:0 6px}
+}
+.wideTouch #pearOpen{bottom:auto;top:68px;left:calc(var(--edge-l) + 78px);font-size:12px;gap:4px;min-height:36px;padding:4px 10px 4px 5px}
+.wideTouch #pearOpen .pearIcon{width:24px;height:24px}
+.shortTouch #pearOpen{left:calc(var(--edge-l) + 64px);top:62px}
+.wideTouch #pearTop{top:9px;left:var(--edge-l);right:var(--edge-r)}
+.wideTouch #pearBottom{bottom:var(--foot);gap:5px}
+.wideTouch .pearBar{padding:4px 6px}
+.wideTouch #pearMsg{font-size:12px;padding:4px 12px}
+.shortTouch #pearMsg{position:absolute;bottom:0;right:calc(50% + 183px);max-width:90px;border-radius:14px;padding:6px 8px;font-size:11px}
+.shortTouch .pearTitle small{font-size:10px}
+.shortTouch .pearTitle .pearIcon{width:27px;height:27px}
+.shortTouch .pearTitle{padding:4px 12px 4px 5px}
+.shortTouch #pearDesk .pearRatios button{min-width:47px}
+.shortTouch #pearSave{padding:0 10px}
+.shortTouch #pearDesk[data-edit="1"] #pearMsg{right:calc(50% + 204px)}
+@media(max-width:560px) and (orientation:landscape){
+ .shortTouch #pearMsg,.shortTouch #pearDesk[data-edit="1"] #pearMsg{right:auto;bottom:57px;max-width:94%;padding:4px 12px}
+}
+
+/* Compact, scrollable picker. A tapped row makes a draft, never a commit. */
+.pearPicker{position:relative;pointer-events:auto}
+#pearDesk #pearList{text-align:left;justify-content:flex-start;letter-spacing:0;gap:8px;padding-right:12px}
+#pearList small{white-space:nowrap}
+#pearDesk #pearList:disabled{opacity:1}
+#pearDesk #pearList:disabled svg:not(.pearIcon svg){display:none}
+#pearDesk #pearList>.pearIcon svg{stroke:none;width:100%;height:100%}
+#pearDesk #pearList>svg{width:15px;height:15px}
+#pearList[aria-expanded="true"]>svg{transform:rotate(180deg)}
+#pearMenu{position:absolute;top:calc(100% + 8px);left:0;width:min(296px,calc(var(--gameW,100vw) - 32px));max-height:min(390px,calc(var(--gameH,100vh) - 204px));border-radius:18px;border:1px solid #ffe6bb4a;background:#102b2afa;box-shadow:0 6px 28px #0b161f47;padding:6px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;z-index:5;color:#fff;touch-action:pan-y}
+#pearDesk #pearChoices button{width:100%;justify-content:space-between;align-items:center;min-height:47px;padding:4px 12px;box-shadow:none;border-radius:12px;text-align:left;font-weight:500;touch-action:pan-y}
+#pearChoices button:hover,#pearChoices button:focus-visible{background:#ffffff17}
+#pearChoices button[aria-pressed="true"]{background:#ffffff12}
+#pearChoices span{display:block;font-size:14px}
+#pearChoices small{display:block;color:#b6ccc4;margin-top:2px;font-size:11px;font-weight:400}
+#pearChoices em{font-size:12px;font-style:normal;color:#ffdf8c}
+#pearDesk.pearMenuOpen{touch-action:auto}
+#pearDesk.pearMenuOpen #pearSurface{cursor:default}
+#pearDesk #pearList:disabled>svg{display:none}
+#pearTop{z-index:2}
+@media(max-width:365px) and (orientation:portrait){
+ #pearDesk #pearList{gap:4px;padding-right:6px}
+ #pearDesk #pearList .pearIcon{width:25px;height:25px}
+ #pearDesk #pearUndo{padding:0 10px}
+}
+.shortTouch #pearMenu{max-height:calc(var(--gameH,100vh) - 138px)}
+#pearPrecision{display:none;position:absolute;left:0;top:calc(100% + 8px)}
+.touchable #pearDesk:not(.pearMenuOpen) #pearPrecision{display:block}
+#pearDesk #pearTune,#pearFine{background:#102b2bef;border:1px solid #ffffff3d;color:#fff}
+#pearDesk #pearTune{min-height:37px;font-size:13px;padding:0 12px;gap:6px}
+#pearDesk #pearTune[aria-expanded=true]{background:#fff0c7;color:#14352f}
+#pearDesk #pearTune svg{width:17px;height:17px}
+#pearFine{pointer-events:auto;padding:5px 6px 7px;border-radius:20px;box-shadow:0 6px 22px #14232340;margin-top:6px;width:max-content}
+#pearFine button{box-shadow:none;font-size:13px;min-height:38px;min-width:38px;display:flex;background:#ffffff16}
+#pearFine button:active{background:#ffe09a45}
+.pearScale,.pearShift{display:grid;grid-template-columns:repeat(3,38px);gap:3px;align-items:center;justify-items:center}
+.pearScale{padding-bottom:6px;border-bottom:1px solid #ffffff30}
+.pearScale b{font-weight:600;font-size:13px;color:#ffdf90}
+.pearShift{padding-top:5px;grid-template-rows:repeat(3,38px)}
+.pearShift span{grid-area:2/2;font-size:10px;color:#f4ebce}
+.pearShift [data-step="0"]{grid-area:1/2}
+.pearShift [data-step="1"]{grid-area:2/3}
+.pearShift [data-step="2"]{grid-area:3/2}
+.pearShift [data-step="3"]{grid-area:2/1}
+.wideTouch #pearPrecision{top:calc(100% + 5px)}
+.shortTouch #pearDesk #pearTune{min-height:32px;font-size:12px}
+.shortTouch #pearFine button{min-width:33px;min-height:33px}
+.shortTouch .pearScale,.shortTouch .pearShift{grid-template-columns:repeat(3,33px);gap:1px}
+.shortTouch .pearShift{grid-template-rows:repeat(3,33px);padding-top:3px}
+.shortTouch .pearScale{padding-bottom:3px}
+.shortTouch #pearFine{padding:3px 5px;margin-top:4px}
+.wideTouch #pearDesk:not([data-fail="1"]) #pearMsg{position:absolute;right:12px;top:auto;bottom:64px;max-width:148px;font-size:11px}
+.wideTouch #pearDesk #pearMsg{pointer-events:none}
+@media(max-height:300px) and (orientation:landscape){
+ .shortTouch #pearFine{position:absolute;left:calc(100% + 5px);top:-5px}
+}
+
+/* The nav and settings stay fixed. Move real targets, never scale an
+   invisible wrapper around the joystick or its pointer coordinates. */
+#keyInsets{position:absolute;top:0;left:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#content .settings #keyLayout{background:#e4eade;gap:8px;color:#1c433a;font-weight:600;min-height:48px;padding:9px 12px;margin:0 0 7px;border:1px solid #30644926;border-radius:12px;justify-content:flex-start}
+#content .settings #keyLayout:hover{background:#dbe5d4}
+#keyLayout b{font-size:12px;white-space:nowrap;margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+#keyLayout svg{width:18px;height:18px}
+#keyLayout b:after{content:'';width:6px;height:6px;transform:rotate(-45deg);border-right:1.5px solid;border-bottom:1.5px solid}
+#hud.keyMap #actions .divider,#hud.keyMap #builder svg,#hud.keyMap #intro,#hud.keyMap kbd{display:none}
+#hud.keyMap #actions,#hud.keyMap #builder,#hud.keyMap #vertical{position:static;width:0;height:0;gap:0;pointer-events:none}
+#hud.keyMap #vertical{display:flex}
+#hud.keyMap [data-slot],#keyTargets [data-move]{
+ position:absolute!important;left:var(--kx)!important;top:var(--ky)!important;bottom:auto!important;right:auto!important;
+ width:var(--kw)!important;height:var(--kh)!important;min-width:0!important;min-height:0!important;
+ margin:0!important;padding:0!important;transition-property:color,background-color,border-color!important;
+ -webkit-touch-callout:none;touch-action:none
+}
+#hud.keyMap #pad{display:block}
+#hud.keyMap #stick{width:41%;height:41%;top:29.5%;left:29.5%}
+#hud.keyMap [data-slot] svg{width:53%;height:53%}
+#hud.keyMap #shutter svg{width:62%;height:62%}
+#hud.keyMap #pearOpen{display:flex;gap:calc(5px * var(--ks));font-size:calc(12px * var(--ks));line-height:1;letter-spacing:.04em;border-radius:60px}
+#hud.keyMap #pearOpen .pearIcon{width:calc(25px * var(--ks));height:calc(25px * var(--ks))}
+#hud.keyMap #pearOpen svg{width:100%;height:100%}
+#hud.keyMap #builder button{white-space:nowrap;border-radius:48px;font-size:calc(13px * var(--ks))}
+#hud.keyMap.riding #jump svg{height:39%}
+#hud.keyMap.riding #jump:after{font-size:calc(11px * var(--ks));line-height:1.08}
+#hud.keyMap :is(#motion,#race,#stats,#tip,#strike){
+ width:max-content;left:var(--notice-x)!important;top:var(--notice-y)!important;
+ transform:none!important;bottom:auto!important;right:auto!important
+}
+#hud.keyMap #race:not(:empty){max-width:var(--race-max);padding:7px 12px;line-height:18px;font-size:12px;white-space:normal;text-align:center;transform:none;justify-content:center}
+#hud.keyMap #motion,#hud.keyMap #stats{pointer-events:none;z-index:0}
+#hud.keyMap [data-slot]{z-index:1}
+#hud.keyMap #tip{z-index:2}
+body.keyEditing #hud :is(#brand,#tools,#north,#tip,#stats,#strike,#intro,#race,#impactPoint,#motion,#compare){display:none!important}
+body.keyEditing #hud,body.keyEditing #hud button,body.keyEditing #hud #pad{opacity:1!important;pointer-events:none!important}
+body.keyEditing #hud.keyMap #builder,body.keyEditing #hud.keyMap #vertical,body.keyEditing #hud.keyMap #actions,
+body.keyEditing #hud.keyMap [data-slot]:not(#pad){display:flex!important;visibility:visible!important}
+body.keyEditing #hud.keyMap #pad{display:block!important;visibility:visible}
+body.keyEditing #hud .veil{background:linear-gradient(180deg,#071d22aa,#0a202570 45%,#0b202589),radial-gradient(#ffffff23 .8px,transparent 1px) 0 0/20px 20px}
+body.keyEditing #hud.keyMap [data-slot]{box-shadow:0 3px 10px #05141536}
+body.keyEditing #hud.keyMap [data-slot].glass:not(#action):not(#shutter):not(.on),body.keyEditing #hud.keyMap #pad{background:#122e2dcc}
+#keyDesk[hidden]{display:none!important}
+#keyDesk{position:absolute;inset:0;z-index:8;touch-action:none;user-select:none;-webkit-touch-callout:none}
+#keyDesk button{touch-action:none;white-space:nowrap;-webkit-touch-callout:none}
+#keyDesk svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#keyTargets button{border-radius:200px;cursor:grab;outline:1px dashed #ffffffe0;outline-offset:2px}
+#keyTargets button[aria-pressed=true]{outline:2px solid #ffe396;outline-offset:2px;box-shadow:0 0 0 5px #62401a75,0 0 0 9px #ffda7428}
+#keyTargets button:active{cursor:grabbing}
+#keyTargets button:focus-visible{outline:3px solid #bbffed}
+#keyTop{display:flex;align-items:center;justify-content:center;gap:6px;position:absolute;left:50%;top:var(--kt);transform:translateX(-50%);background:#102d2bf5;box-shadow:0 4px 18px #02131838;border:1px solid #cbe4db52;padding:5px 8px;border-radius:28px;color:#fff;font-size:14px;font-weight:600;width:min(700px,var(--barw));margin-left:var(--barx)}
+#keyMode{letter-spacing:1px;font-size:14px;margin-right:auto;white-space:nowrap}
+#keyTop button{border-radius:40px;min-width:36px;height:38px;background:#ffffff16}
+#keyTop #keyMinus,#keyTop #keyPlus{height:36px}
+#keyTop #keyCancel{background:transparent}
+#keyTop #keyReset{padding:0 14px}
+#keyTop #keyApply{background:#ffda81;color:#24382c;padding:0 19px}
+#keyTop button:enabled:active{filter:brightness(1.22)}
+#keyTop button:disabled{opacity:.45}
+#keyAdjust{display:flex;align-items:center;gap:4px;min-width:0;flex:1;max-width:384px;padding:0 5px}
+#keyLabel{display:flex;flex-direction:column;min-width:78px;align-items:center;font-size:12px;line-height:17px;white-space:nowrap}
+#keyLabel b{color:#ffdf91;letter-spacing:.5px;font-size:13px;font-variant-numeric:tabular-nums}
+#keyRail{-webkit-tap-highlight-color:transparent;padding:0 10px;display:flex;height:38px;align-items:center;flex:1;cursor:pointer;touch-action:none;min-width:44px}
+#keyRail>div{height:5px;width:100%;background:#dff5ed40;border-radius:7px;position:relative}
+#keyRail i{display:block;position:absolute;left:0;width:var(--kp,25%);height:100%;background:#ffda81;border-radius:12px}
+#keyRail i:after{content:'';width:19px;height:19px;background:#fff7e6;border-radius:50%;position:absolute;right:0;top:50%;transform:translate(50%,-50%);box-shadow:0 1px 6px #10272389}
+#keyRail:focus-visible{outline:2px solid #ffdb8c;border-radius:30px}
+#keyDesk.compact #keyMode{display:none}
+#keyDesk.compact #keyTop{gap:3px;padding:4px;font-size:13px}
+#keyDesk.compact #keyReset,#keyDesk.compact #keyApply{padding:0 12px}
+#keyDesk.stack #keyTop{border-radius:22px;display:grid;grid-template-columns:36px 1fr auto auto;gap:3px 6px;padding:5px 7px}
+#keyDesk.stack #keyAdjust{grid-row:2;grid-column:1/-1;max-width:none;padding:0;margin:1px 0}
+#keyDesk.stack #keyReset,#keyDesk.stack #keyApply{padding:0 13px}
+#keyDesk.stack #keyMode{font-size:13px}
+#keyHint{position:absolute;pointer-events:none;left:50%;top:43%;max-width:90%;white-space:nowrap;transform:translate(-50%,-50%);background:#0c2221df;color:#fff8e5;border-radius:40px;border:1px solid #fff4;line-height:1.5;font-size:13px;padding:7px 14px}
+#keyHint:empty{display:none}
+
 #load{background:linear-gradient(180deg,#0b212b73,#0e242aba 53%,#101f24da),url("./assets/poster-d2643a9074b6.webp") center/cover}#load h1,#load small{text-shadow:0 1px 18px #112628}body.ready #load{visibility:hidden;transition:opacity .5s,visibility .5s}</style></head><body><div id="viewport">
 <canvas id="game" tabindex="0" aria-label="重庆理工大学两江校区"></canvas>
-<div id="load"><span class="crest"></span><h1>两江漫游</h1><small>重庆理工大学 · 两江校区</small>
+<div id="load"><span class="crest"></span><h1>两江漫游</h1><small>两江校区 · 公仔摆放试玩</small>
 <div class="meter"><i id="bar"></i></div>
 <p id="campus-status" role="status" aria-live="polite" hidden></p>
 <small id="modeTag"></small>
@@ -348,6 +570,7 @@ body:not(.failure) #choices a{font-size:13px;color:#f8f4e6;background:#0c272873;
 <button class="glass" id="help" aria-label="操作与设置" title="操作与设置 · Esc"></button>
 </div>
 <button id="mapSmall" aria-label="校园地图" title="校园地图 · M"><canvas width="320" height="320" id="mini"></canvas><kbd>M</kbd></button>
+<button id="pearOpen" type="button" title="摆放小黄蛙 · Y" aria-label="摆放公仔"><span class="pearIcon"></span>摆公仔<kbd>Y</kbd></button>
 <div id="pad"><i id="stick"></i></div>
 <div id="intro" class="hint"><kbd>WASD</kbd><span>移动</span><kbd>Shift</kbd><span>加速</span><kbd>X</kbd><span>视角</span><kbd>M</kbd><span>地图</span></div>
 <div id="vertical"><button id="fall" class="glass" aria-label="下降"></button><button id="jump" class="glass" aria-label="跳跃或上升"></button></div>
@@ -363,7 +586,67 @@ body:not(.failure) #choices a{font-size:13px;color:#f8f4e6;background:#0c272873;
 </div>
 <div id="motion"><b></b><span></span><i></i></div>
 <div id="stats"></div><div id="tip" role="status"></div><div id="race"></div></div>
+
+<section id="pearDesk" aria-label="摆放小黄蛙" role="dialog" aria-modal="true" hidden>
+  <div id="pearSurface" tabindex="0" role="application" aria-label="点地面或拖动选位置，方向键微调，Q 和 E 转向，回车放置，Esc 退出"></div>
+  <div id="pearTop">
+    <div class="pearPicker">
+      <button id="pearList" type="button" class="pearTitle" aria-expanded="false" aria-controls="pearMenu" title="管理已摆公仔" disabled><span class="pearIcon"></span><span><b>摆放公仔</b><small id="pearCount"></small></span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div id="pearMenu" hidden><div id="pearChoices"></div></div>
+    </div>
+    <div id="pearPrecision">
+      <button id="pearTune" type="button" aria-expanded="false" aria-controls="pearFine"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18M6 9l-3 3 3 3M18 9l3 3-3 3M9 6l3-3 3 3M9 18l3 3 3-3"/></svg>大小与位置</button>
+      <div id="pearFine" hidden>
+        <div class="pearScale"><button id="pearSmaller" aria-label="缩小至两倍"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><b id="pearRatio">2 倍</b><button id="pearBigger" aria-label="放大至三倍"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div>
+        <div class="pearShift"><span>10 cm</span>
+          <button data-step="0" aria-label="向上微调十厘米"><svg viewBox="0 0 24 24" style="transform:rotate(0deg)"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
+          <button data-step="1" aria-label="向右微调十厘米"><svg viewBox="0 0 24 24" style="transform:rotate(90deg)"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
+          <button data-step="2" aria-label="向下微调十厘米"><svg viewBox="0 0 24 24" style="transform:rotate(180deg)"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
+          <button data-step="3" aria-label="向左微调十厘米"><svg viewBox="0 0 24 24" style="transform:rotate(270deg)"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="pearHistory">
+      <button id="pearUndo" title="撤销上次操作 · Ctrl + Z" aria-label="撤销上次操作"><svg viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M4 9h10a5.5 5.5 0 0 1 0 11h-4"/></svg><span>撤销</span></button>
+      <button id="pearClose" title="退出摆放 · Esc" aria-label="取消并退出摆放"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+  <div id="pearBottom">
+    <div id="pearMsg" role="status" aria-live="polite"></div>
+    <div class="pearBar">
+      <div class="pearRatios" role="group" aria-label="与玩家的身高比">
+        <button data-pear-size="2" aria-pressed="true" title="角色身高的 2 倍 · 约 3 米">2 倍</button>
+        <button data-pear-size="3" aria-pressed="false" title="角色身高的 3 倍 · 约 4.5 米">3 倍</button>
+      </div>
+      <div class="pearTurns" role="group" aria-label="公仔朝向">
+        <button id="pearLeft" title="左转 15° · Q" aria-label="左转十五度"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.4 7M4 4v6h6"/></svg><kbd>Q</kbd></button>
+        <button id="pearRight" title="右转 15° · E" aria-label="右转十五度"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1.4 7M20 4v6h-6"/></svg><kbd>E</kbd></button>
+      </div>
+      <button id="pearRemove" hidden title="收回选中的公仔 · Delete">收回</button>
+      <button id="pearSave" title="确认位置 · Enter 或 Y"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg><span>放在这里</span></button>
+    </div>
+  </div>
+</section>
+
+<div id="keyInsets" aria-hidden="true"></div>
+<section id="keyDesk" role="dialog" aria-modal="true" aria-label="自定义手机键位" hidden>
+  <div id="keyTargets"></div>
+  <div id="keyTop">
+    <button id="keyCancel" aria-label="取消键位调整" title="取消修改"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+    <strong id="keyMode">竖屏键位</strong>
+    <div id="keyAdjust">
+      <div id="keyLabel"><span id="keyName"></span><b id="keyPercent">100%</b></div>
+      <button id="keyMinus" aria-label="缩小当前按键"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <div id="keyRail" role="slider" tabindex="0" aria-label="按键大小" aria-valuemin="80" aria-valuemax="160" aria-valuenow="100"><div><i></i></div></div>
+      <button id="keyPlus" aria-label="放大当前按键"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    </div>
+    <button id="keyReset" aria-label="恢复当前方向的默认键位">重置</button>
+    <button id="keyApply">保存</button>
+  </div>
+  <div id="keyHint" role="status" aria-live="polite"></div>
+</section>
+
 <div id="overlay" hidden><section id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle"><header><h2 id="panelTitle"></h2><button id="close" aria-label="关闭" title="关闭"></button></header><div id="content"></div></section></div>
 <div id="flash"></div>
 </div>
-<script src="./assets/start-581896bb23f4.js"></script></body></html>
+<script src="./assets/start-3242c42253fa.js"></script></body></html>
