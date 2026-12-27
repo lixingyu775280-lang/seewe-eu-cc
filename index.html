@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<link rel="icon" href="data:,"><meta name="theme-color" content="#142c2b"><meta name="liangjiang-release" content="20261225-apple"><title>两江漫游 4 · 重庆理工大学两江校区</title><style>
+<link rel="icon" href="data:,"><meta name="theme-color" content="#142c2b"><meta name="liangjiang-release" content="v5-20261226"><title>两江漫游 5 · 重庆理工大学两江校区</title><style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#152d2b;font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
 #game,.veil,#load,#hud,#overlay,#flash{position:fixed;inset:0;width:100%;height:100%}
 #game{display:block;cursor:grab;outline:0}#game:active{cursor:grabbing}
@@ -91,15 +91,10 @@ header{padding:12px 18px}header h2{font-size:17px}.atlas{min-height:244px}.album
  @media(max-width:560px){#compare{bottom:157px}.mapTabs button{padding-inline:9px}header:has(.mapTabs){gap:5px;padding:9px 11px}}
  @media(max-width:360px){.mapTabs button{padding-inline:6px;font-size:12px}}
 #actions{gap:13px}#actions .divider{width:1px;height:22px;background:#fff6;margin:0 2px}
-#actions .on,#view.on,#action{background:#f7f0d6;color:#1c3538;box-shadow:0 2px 13px #101d2647}
+#actions .on,#view.on,#turn.on{background:#f7f0d6;color:#1c3538;box-shadow:0 2px 13px #101d2647}
 #motion{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:none;align-items:baseline;gap:7px;min-width:116px;padding:8px 19px;border-radius:80px;background:#142529bd;backdrop-filter:blur(9px);box-shadow:0 1px 10px #0c171a21;font-variant-numeric:tabular-nums}
 #motion b{font-size:22px;line-height:24px;min-width:35px;text-align:right}#motion span{font:600 10px/1 Arial;letter-spacing:.08em;color:#ffffffc2}#motion i{font-style:normal;font-size:12px;padding-left:11px;border-left:1px solid #ffffff4d;margin-left:6px;white-space:nowrap}
-#motion i:empty{display:none}.driving #motion{display:flex}.driving #intro,.driving #race,.driving #view,.compare #motion,.compare #cube,.compare #bike,.compare #pilot,.compare #actions .divider,.compare #view{display:none!important}
-#action,#reticle{display:none}.toy #action{display:flex;position:absolute;right:27px;bottom:110px;width:46px;height:46px}
-.toy #action kbd{position:absolute;right:-4px;bottom:-5px;background:#233e3d;color:white}
-.toy #actions #flight,.toy #view,.toy #mapSmall,.toy #album,.toy #intro,.toy #north,.toy #shutter{display:none!important}
-.toy #reticle{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;border:1.5px solid white;box-shadow:0 0 4px #18333299,inset 0 0 4px #18333288}
-#reticle:before{content:'';position:absolute;width:3px;height:3px;top:50%;left:50%;transform:translate(-50%,-50%);background:white;border-radius:50%}
+#motion i:empty{display:none}.driving #motion{display:flex}.driving #intro,.driving #race,.driving #view,.compare #motion,.compare #action,.compare #bike,.compare #pilot,.compare #actions .divider,.compare #view{display:none!important}
 @media(min-width:761px) and (max-width:1220px){#intro{bottom:107px}#motion{left:43%}}
 @media(min-width:761px) and (max-width:955px){#motion{bottom:112px;left:51%}#north{display:none}}
 @media(pointer:coarse),(max-width:760px){
@@ -107,27 +102,16 @@ header{padding:12px 18px}header h2{font-size:17px}.atlas{min-height:244px}.album
  #actions .divider{display:none}
  #actions .glass{width:39px;height:39px}#actions #shutter{width:42px;height:42px}
  #motion{bottom:23px;left:46%;min-width:95px;padding:6px 12px;gap:4px}#motion b{font-size:18px;min-width:26px}#motion i{font-size:11px}
- .toy #action{bottom:91px;right:139px}#vertical{bottom:86px;right:18px}#pad{left:19px;bottom:22px}
- .toy #stats{display:none}
+ #vertical{bottom:86px;right:18px}#pad{left:19px;bottom:22px}
 }
 @media(max-width:620px){
  #actions{bottom:22px;right:16px;max-width:143px;flex-wrap:wrap-reverse}
- #vertical{bottom:125px;right:16px}.toy #action{right:26px;bottom:185px}
- .toy #vertical{bottom:76px}.toy #action{bottom:138px}
+ #vertical{bottom:125px;right:16px}
  #motion{bottom:auto;top:75px;left:auto;right:14px;transform:none}
  #hud.driving #stats{top:119px}
  #tools{gap:7px}#hud #race{bottom:173px}
 }
 @media(max-width:370px){#brand b{font-size:15px}#brand{left:10px}#pad{left:10px;bottom:17px}#actions{right:10px}#tools{right:10px}#album{padding:0 7px}#motion i{font-size:10px}}
-#maquette{display:none;padding:6px 8px 6px 16px;background:#132d32ca;border:1px solid #ffffff29;backdrop-filter:blur(9px);border-radius:32px;position:absolute;left:50%;transform:translateX(-50%);top:23px;gap:13px;font-size:13px;align-items:center;font-variant-numeric:tabular-nums;white-space:nowrap}
-.toy #maquette{display:flex}#maquette button{gap:6px;padding:6px 10px;background:#ffffff24;border-radius:20px}#maquette button:hover{background:#ffffff43}
-#parts{color:#ffe2a9}
-.toy #brand,.toy #view,.toy #race{display:none!important}
-.toy.driving #reticle{display:none}
-.toy #action{background:#ffd685}
-.toy.riding #action{display:none}
-@media(max-width:960px){#maquette{left:14px;transform:none}}
-@media(max-width:640px){#maquette{top:14px;padding:4px 5px 4px 10px;gap:6px;font-size:12px}#maquette button{padding:6px}#maquette strong{display:none}.toy #audio,.toy #clock{display:none}.toy #tip{top:23%}}
 @media(max-width:370px){#hud #count{display:none}#album{width:35px;height:35px}#brand .crest,#brand>svg{width:27px}#tools{gap:6px}}
 #brand .crest{display:flex;align-items:center}#brand .crest svg{display:block;width:42px;height:42px}
 .homeLink{color:inherit;text-decoration:none}.homeLink:after{content:"↗"}.homeLink:hover{background:#213e370f}
@@ -153,7 +137,6 @@ header{padding:12px 18px}header h2{font-size:17px}.atlas{min-height:244px}.album
  #pad{width:104px;height:104px;bottom:max(12px,env(safe-area-inset-bottom))}
  #hud #race{bottom:74px}
  #tip{top:13%;max-width:47vw}
- .toy #maquette{top:14px;left:max(16px,env(safe-area-inset-left));transform:none}
  #hud.driving #motion{left:46%;bottom:16px}
 }
 @media(prefers-reduced-motion:reduce){#hud,#load,#tip,#intro,.glass,#bar{transition:none!important}}
@@ -197,7 +180,147 @@ body:not(.failure) #choices a{font-size:13px;color:#f8f4e6;background:#0c272873;
  #load #problem{max-width:500px;font-size:13px}
 }
 @media(max-height:300px){#load{justify-content:flex-start}}
-#load{background:linear-gradient(180deg,#0b212b73,#0e242aba 53%,#101f24da),url("./assets/poster-b10ff4c7f7b3.webp") center/cover}#load h1,#load small{text-shadow:0 1px 18px #112628}body.ready #load{visibility:hidden;transition:opacity .5s,visibility .5s}</style></head><body>
+#viewport{position:fixed;inset:0;overflow:hidden}
+#turn{display:none}.touchable #turn{display:flex}
+#turn svg{width:22px;height:22px}
+#turn:after{content:"横屏";white-space:nowrap;position:absolute;top:calc(100% + 5px);font-size:10px;letter-spacing:1px;color:white;text-shadow:0 1px 3px #121f1f;background:#102a2d9e;border-radius:10px;padding:1px 5px;line-height:14px}
+#turn{position:relative}#turn.on:after,.wideTouch #turn:after,.driving #turn:after,#hud:has(#stats:not(:empty)) #turn:after{display:none}
+#action{background:#ffe0a9eb;color:#573f23;border:1px solid #fff7da;transition-property:background-color,border-color,color,transform}
+#action:active,#action.pressed{background:#ffb95b;transform:scale(.92)}
+#action svg{width:23px;height:23px}
+#tip{pointer-events:none;max-width:72%;white-space:normal;text-align:center;line-height:1.5}
+#tip.visible{z-index:2}#where{white-space:nowrap}
+#counter b,#detail b{font-variant-numeric:tabular-nums}
+#hud.air #flight{display:flex}
+#hud.driving #flight{display:none}
+#hud.compare #action{display:none}
+#hud #action:disabled,#hud #action:disabled+.divider{visibility:hidden;pointer-events:none;transition:none}
+#hud #actions .divider{pointer-events:none}
+#content .keys{gap:12px}
+#content .keys span{line-height:1.45}
+#content .keys kbd{flex-shrink:0}
+#overlay{overscroll-behavior:contain}
+.touchable #tools button{min-width:36px;min-height:36px}
+.touchable #pad{display:block}.touchable #vertical{display:flex}
+.touchable #intro,.touchable #north,.touchable #hud kbd{display:none}
+@media(max-width:485px){
+ .touchable #count{display:none}.touchable #album{width:36px;height:36px;padding:0}
+ .touchable #audio,.touchable #clock{display:none}
+ .touchable #tools{gap:5px}
+ .touchable #brand{max-width:calc(100% - 190px)}
+ .touchable #where{font-size:10px;letter-spacing:0.3px;overflow:hidden;text-overflow:ellipsis}
+ .touchable #brand b{font-size:15px;letter-spacing:1.5px}
+ .touchable #stats{font-size:11px}
+ .touchable #tip{top:24%;max-width:84%;width:max-content;font-size:12px}
+ .touchable #actions{gap:8px;max-width:146px}
+ .touchable #actions .glass{width:42px;height:42px}
+ .touchable #vertical{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 102px)}
+}
+@media(max-width:344px){
+ .touchable #brand .crest{display:none}.touchable #where{max-width:135px}
+ .touchable #tools{gap:4px;right:9px}
+}
+.sideways #viewport{width:var(--gameW);height:var(--gameH);inset:auto;top:0;left:100%;transform-origin:0 0;transform:rotate(90deg)}
+.sideways #viewport :is(#game,.veil,#load,#hud,#overlay,#flash){position:absolute}
+.wideTouch{--edge-l:max(17px,env(safe-area-inset-left));--edge-r:max(17px,env(safe-area-inset-right));--foot:max(16px,env(safe-area-inset-bottom))}
+.sideways{--edge-l:max(18px,env(safe-area-inset-top));--edge-r:max(18px,env(safe-area-inset-bottom));--foot:max(16px,env(safe-area-inset-left))}
+.wideTouch #tools{top:12px;right:var(--edge-r);gap:7px}
+.wideTouch #brand{top:13px;left:var(--edge-l);max-width:210px}
+.wideTouch #brand b{font-size:16px;letter-spacing:2px}
+.wideTouch #mapSmall{width:70px;height:70px;left:var(--edge-l);top:62px}
+.wideTouch #pad{bottom:var(--foot);left:var(--edge-l);width:106px;height:106px}
+.wideTouch #actions{gap:10px;bottom:var(--foot);right:var(--edge-r);max-width:none;flex-wrap:nowrap}
+.wideTouch #actions .glass{width:42px;height:42px}
+.wideTouch #actions #shutter{width:44px;height:44px;margin-bottom:3px}
+.wideTouch #vertical{right:var(--edge-r);bottom:calc(var(--foot) + 65px)}
+.wideTouch #hud #motion{top:auto;bottom:var(--foot);left:42%;right:auto;transform:translateX(-50%);font-size:11px}
+.wideTouch #hud #stats{top:58px;right:var(--edge-r);left:auto;font-size:11px}
+.wideTouch #hud #tip{top:15%;max-width:44%;font-size:12px;padding:5px 12px}
+.wideTouch #hud #race{bottom:calc(var(--foot) + 55px)}
+.wideTouch #hud #compare{bottom:var(--foot);gap:1px}
+.wideTouch #hud.compare #actions{display:none}
+.wideTouch #panel{max-width:calc(var(--gameW) - var(--edge-l) - var(--edge-r));max-height:calc(var(--gameH) - 20px);border-radius:16px}
+.wideTouch #content .settings{width:min(460px,calc(var(--gameW) - 55px))}
+.wideTouch #panel header{padding:7px 14px;gap:16px}
+.wideTouch #content .atlas{display:flex;width:min(874px,calc(var(--gameW) - var(--edge-l) - var(--edge-r) - 4px));height:min(682px,calc(var(--gameH) - 85px));min-height:0}
+.wideTouch #large{width:calc(100% - 174px);height:100%}
+.wideTouch #content .list{width:174px;display:block;height:100%;overflow:auto}
+.wideTouch #content .list button{height:38px}
+.wideTouch #content .album{width:min(860px,calc(var(--gameW) - 68px));grid-template-columns:repeat(3,1fr)}
+.wideTouch .photo{max-width:calc(var(--gameW) - 76px);max-height:calc(var(--gameH) - 155px)}
+.shortTouch #brand .crest{display:none}
+.shortTouch #mapSmall{width:58px;height:58px;top:59px}
+.shortTouch #tools{gap:5px}.shortTouch #audio,.shortTouch #clock,.shortTouch #count{display:none}
+.shortTouch #album{width:36px;padding:0}
+.shortTouch #actions{gap:7px}
+.shortTouch #actions .glass{width:38px;height:38px}
+.shortTouch #pad{width:94px;height:94px}
+.shortTouch #hud #motion{left:42%;bottom:calc(var(--foot) + 55px);min-width:94px;padding:4px 9px}
+.shortTouch #hud #tip{top:27%;max-width:56%}
+.shortTouch #hud #race{bottom:calc(var(--foot) + 58px)}
+.shortTouch #hud #compare{bottom:var(--foot);left:53%}
+@media(max-width:610px) and (orientation:landscape){.wideTouch #hud #motion{bottom:calc(var(--foot) + 57px)}}
+
+.settings h3{font-size:13px;letter-spacing:1px;color:#24644c;margin:16px 8px 5px}
+.settings #storageNotice{color:#873d17;background:#f8e4c8;padding:8px 10px;line-height:1.5;border-radius:6px;font-size:13px}
+#panel :focus-visible{outline:2px solid #1f705e;outline-offset:-2px}
+.ready #emergency{display:none}
+#content .settings .keys{gap:10px;padding:9px 8px}
+.settings .keys span{min-width:0;overflow-wrap:anywhere}
+#panel header{flex-shrink:0}
+#content{min-height:0}
+.touchable #close{width:40px;height:40px}
+.touchable .settings{padding:10px 14px 20px}
+.touchable .setting{min-height:44px}
+.riding #jump{flex-direction:column;background:#893c23e8;border-color:#ffdbb5}
+.riding #jump svg{width:15px;height:15px}
+.riding #jump:after{content:"刹车";font-size:12px;font-weight:600;line-height:15px}
+.riding #vertical #jump:active{background:#582216}
+.wideTouch #hud #tip{width:max-content;top:max(60px,16%)}
+.sideways #content .settings,.sideways #content .settings *{touch-action:none}
+/* Keep the activity separate from transport and the shutter. */
+#builder{position:absolute;bottom:119px;right:32px;display:flex;gap:7px;align-items:center}
+#builder button{height:37px;min-width:46px;padding:0 13px;gap:7px;white-space:nowrap;border-radius:22px;background:#132829da;border:1px solid #f5f5e961;font-size:13px;font-weight:600;box-shadow:0 2px 13px #0c171a26}
+#builder button:hover{background:#233f3e}
+#builder button:active{transform:scale(.97)}
+#builder svg{width:16px;height:16px}
+#builder kbd{border-color:#ffffff55;padding:1px 4px;font-size:11px}
+#hud:not(.breaking) :is(#rebuild,#practice,#impactPoint,#strike),#hud.compare :is(#builder,#strike,#impactPoint){display:none}
+.breaking #builder #breakMode{color:#ffdfb6;border-color:#ffbd7eaa;background:#432915e6}
+.breaking #action{background:#ffb157;border-color:#ffe2a9;color:#382214}
+.breaking #action.pressed{background:#f89338}
+#impactPoint{position:absolute;pointer-events:none;width:28px;height:28px;transform:translate(-50%,-50%);color:#f9f9ee;filter:drop-shadow(0 1px 1px #111) drop-shadow(0 0 1px #111)}
+#impactPoint.locked{color:#ffc15d}
+#strike{position:absolute;top:89px;left:50%;transform:translateX(-50%) translateY(4px);border-radius:18px;font-size:13px;font-weight:600;letter-spacing:.5px;padding:6px 14px;background:#142426db;color:#ffe6bb;opacity:0;white-space:nowrap;transition:opacity .18s,transform .2s}
+#strike.seen{opacity:1;transform:translateX(-50%)}
+@media(max-width:980px){#builder{right:20px;bottom:120px}#builder button{font-size:12px;padding:0 10px}#strike{top:71px}}
+@media(max-width:760px),(pointer:coarse){
+ #builder{left:max(17px,env(safe-area-inset-left));right:auto;bottom:calc(max(22px,env(safe-area-inset-bottom)) + 130px);gap:5px;flex-wrap:wrap;max-width:145px}
+ #builder button{height:38px;min-width:51px;gap:4px;font-size:13px;padding:0 10px}
+ #strike{top:auto;bottom:35%;font-size:12px}
+}
+.touchable #builder{right:auto;left:max(17px,env(safe-area-inset-left));bottom:calc(max(22px,env(safe-area-inset-bottom)) + 130px);gap:6px;max-width:156px;flex-wrap:wrap}
+.touchable #builder button{min-height:38px;padding:0 9px;gap:4px}
+.wideTouch #builder{left:var(--edge-l);bottom:calc(var(--foot) + 114px);right:auto;max-width:none;gap:6px;flex-wrap:nowrap}
+.wideTouch #builder button{padding:0 9px;font-size:12px;min-height:36px;height:36px}
+.wideTouch #builder button svg{display:none}
+.wideTouch #strike{top:12px;bottom:auto;font-size:12px}
+.shortTouch #builder{bottom:calc(var(--foot) + 99px)}
+@media(max-width:590px) and (orientation:portrait){
+ #builder{max-width:130px}
+ #strike{top:31%;bottom:auto}
+}
+#strike{pointer-events:none}
+#hud.breaking #intro{display:none}
+#hud.breaking #tip:empty{visibility:hidden}
+#hud.breaking #strike.seen~#tip.visible{top:max(130px,22%)}
+@media(max-width:590px) and (orientation:portrait){
+ #hud #tip{top:max(calc(max(16px,env(safe-area-inset-top)) + 142px),26%);max-width:84%}
+ #hud.breaking #strike.seen~#tip.visible{top:max(198px,calc(31% + 34px))}
+}
+.wideTouch #hud.breaking #strike.seen~#tip.visible{top:max(60px,16%)}
+@media(prefers-reduced-motion:reduce){#strike{transition:none}}
+#load{background:linear-gradient(180deg,#0b212b73,#0e242aba 53%,#101f24da),url("./assets/poster-d2643a9074b6.webp") center/cover}#load h1,#load small{text-shadow:0 1px 18px #112628}body.ready #load{visibility:hidden;transition:opacity .5s,visibility .5s}</style></head><body><div id="viewport">
 <canvas id="game" tabindex="0" aria-label="重庆理工大学两江校区"></canvas>
 <div id="load"><span class="crest"></span><h1>两江漫游</h1><small>重庆理工大学 · 两江校区</small>
 <div class="meter"><i id="bar"></i></div>
@@ -217,17 +340,21 @@ body:not(.failure) #choices a{font-size:13px;color:#f8f4e6;background:#0c272873;
 <div id="brand"><span class="crest"></span><div><b>两江漫游</b><div id="where"></div></div></div>
 <canvas id="north" width="528" height="102"></canvas>
 <div id="tools">
-<button id="album" class="capsule" title="取景册 · P"><span id="count"></span></button>
+<button id="album" aria-label="取景册" class="capsule" title="取景册 · P"><span id="count"></span></button>
 <button class="glass" id="view" title="切换人称 · X" aria-label="切换人称"></button>
-<button class="glass" id="clock" title="晴昼 · 切换光照 T"></button>
-<button class="glass" id="audio" title="环境音 · V"></button>
-<button class="glass" id="help" title="操作与设置 · Esc"></button>
+<button class="glass" id="clock" aria-label="切换时段" title="晴昼 · 切换光照 T"></button>
+<button class="glass" id="audio" aria-label="环境音" title="环境音 · V"></button>
+<button id="turn" class="glass" title="横屏游玩" aria-pressed="false" aria-label="横屏游玩"></button>
+<button class="glass" id="help" aria-label="操作与设置" title="操作与设置 · Esc"></button>
 </div>
-<button id="mapSmall" title="校园地图 · M"><canvas width="320" height="320" id="mini"></canvas><kbd>M</kbd></button>
+<button id="mapSmall" aria-label="校园地图" title="校园地图 · M"><canvas width="320" height="320" id="mini"></canvas><kbd>M</kbd></button>
 <div id="pad"><i id="stick"></i></div>
 <div id="intro" class="hint"><kbd>WASD</kbd><span>移动</span><kbd>Shift</kbd><span>加速</span><kbd>X</kbd><span>视角</span><kbd>M</kbd><span>地图</span></div>
 <div id="vertical"><button id="fall" class="glass" aria-label="下降"></button><button id="jump" class="glass" aria-label="跳跃或上升"></button></div>
-<div id="actions"><button id="cube" class="glass" title="模型沙盒 · Z" aria-label="模型沙盒"></button><span class="divider"></span><button id="bike" class="glass" title="摩托 · B" aria-label="摩托"></button><button id="pilot" class="glass" title="飞机 · J" aria-label="飞机"></button><button id="flight" class="glass" title="飞行 / 步行 · F"></button><button id="shutter" class="glass" title="拍照 · E"></button></div>
+<div id="builder"><button type="button" id="breakMode" aria-pressed="false" title="建筑爆破 · Z">爆破<kbd>Z</kbd></button><button type="button" id="practice" title="前往弘远楼试射点 · I">试射点<kbd>I</kbd></button><button type="button" id="rebuild" title="复原建筑 · L">复原</button></div>
+<span id="impactPoint" hidden><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M2 16h7m14 0h7M16 2v7m0 14v7"/><circle cx="16" cy="16" r="1.8" fill="currentColor" stroke="none"/></svg></span>
+<div id="strike" role="status"></div>
+<div id="actions"><button id="action" class="glass" title="彩爆 · 按住 K 连发" aria-label="彩爆，按住连发"></button><span class="divider"></span><button id="bike" class="glass" title="摩托 · B" aria-label="摩托"></button><button id="pilot" class="glass" title="飞机 · J" aria-label="飞机"></button><button id="flight" class="glass" title="飞行 / 步行 · F"></button><button id="shutter" aria-label="拍照" class="glass" title="拍照 · E"></button></div>
 <div id="compare">
  <button id="prevSite" title="上一处" aria-label="上一处"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 5-7 7 7 7"/></svg></button>
  <button id="swap" class="pair" title="实景与三维切换 · C"></button>
@@ -235,9 +362,8 @@ body:not(.failure) #choices a{font-size:13px;color:#f8f4e6;background:#0c272873;
  <button id="quitSite" title="结束对照 · Esc" aria-label="结束对照"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
 </div>
 <div id="motion"><b></b><span></span><i></i></div>
-<div id="maquette"><strong>模型沙盒</strong><span id="parts"></span><button id="restoreBox">复原<kbd>L</kbd></button><button id="leaveBox">返回<kbd>Z</kbd></button></div>
-<div id="reticle"></div><button id="action" class="glass" title="发射 / 投放 · K" aria-label="发射或投放"></button>
 <div id="stats"></div><div id="tip" role="status"></div><div id="race"></div></div>
-<div id="overlay" hidden><section id="panel"><header><h2></h2><button id="close" title="关闭"></button></header><div id="content"></div></section></div>
+<div id="overlay" hidden><section id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle"><header><h2 id="panelTitle"></h2><button id="close" aria-label="关闭" title="关闭"></button></header><div id="content"></div></section></div>
 <div id="flash"></div>
-<script src="./assets/start-654383e009a1.js"></script></body></html>
+</div>
+<script src="./assets/start-581896bb23f4.js"></script></body></html>
