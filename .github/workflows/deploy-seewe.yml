@@ -1,0 +1,41 @@
+name: Deploy seewe
+on:
+  push:
+    branches: [main]
+    paths: ['seewe-deploy2.zip']
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and deploy
+        run: |
+          set -euo pipefail
+          cp CNAME /tmp/CNAME.bak
+          rm -rf /tmp/pkg && mkdir -p /tmp/pkg
+          unzip -q -o seewe-deploy2.zip -d /tmp/pkg
+          rm -rf /tmp/pkg/__MACOSX
+          SRC=/tmp/pkg
+          if [ ! -f "$SRC/index.html" ]; then
+            DIRS=$(find "$SRC" -mindepth 1 -maxdepth 1 -type d | wc -l)
+            FILES=$(find "$SRC" -mindepth 1 -maxdepth 1 -type f | wc -l)
+            if [ "$DIRS" -eq 1 ] && [ "$FILES" -eq 0 ]; then SRC=$(find "$SRC" -mindepth 1 -maxdepth 1 -type d); fi
+          fi
+          test -f "$SRC/index.html"
+          echo "Deploying from $SRC"
+          find "$SRC" -type f | head -n 200
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name CNAME ! -name seewe-deploy2.zip ! -name .github -exec rm -rf {} +
+          rsync -a --exclude='.git/' --exclude='CNAME' "$SRC"/ ./
+          cp /tmp/CNAME.bak CNAME
+          rm -f seewe-deploy2.zip seewe-upload.zip
+          rm -f .github/workflows/deploy-seewe.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Deploy seewe new version"
+          git push
