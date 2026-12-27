@@ -1,0 +1,44 @@
+name: Deploy seewe
+on:
+  push:
+    paths:
+      - 'seewe-deploy3.zip'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and replace site (keep CNAME)
+        run: |
+          set -e
+          ls -la
+          mkdir -p /tmp/pkg
+          unzip -o seewe-deploy3.zip -d /tmp/pkg
+          echo "--- package top level ---"
+          ls -la /tmp/pkg
+          SRC=/tmp/pkg
+          if [ ! -f "$SRC/index.html" ]; then
+            FOUND=$(find /tmp/pkg -maxdepth 3 -name index.html | head -1)
+            echo "index.html found at: $FOUND"
+            SRC=$(dirname "$FOUND")
+          fi
+          echo "SRC=$SRC"
+          ls -la "$SRC"
+          test -f "$SRC/index.html"
+          find "$SRC" -name 'start-7b2bf7459d99.js' | grep . 
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name CNAME ! -name seewe-deploy3.zip ! -name .github -exec rm -rf {} +
+          cp -a "$SRC"/. .
+          rm -f seewe-deploy3.zip
+          rm -rf .github
+          ls -la
+          cat CNAME
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy seewe new version (keep CNAME)" || echo "nothing to commit"
+          git push
